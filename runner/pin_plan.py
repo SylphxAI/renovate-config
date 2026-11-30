@@ -3,7 +3,8 @@
 No clock, filesystem, network or mutation lives here. Offsets are Python string
 indices in the supplied UTF-8-decoded text; ``text[start:end]`` is exactly the
 existing SHA. ``match`` is an exact source fragment for Renovate, not rewritten
-YAML. Findings are retained as pin records with ``sha=None``.
+YAML. Unpinned uses of the shared main branch are tracked without a finding or a
+repin candidate. Other non-immutable refs still produce findings.
 
 Change records have sha, merged_at (aware datetime or ISO-8601), files, and an
 optional number. Ancestry must be supplied by the caller: ``behind_pins`` lists
@@ -246,7 +247,7 @@ def _pin(text: str, path: str, kind: str, ref: str, roots: list[str], value_node
         "start": start if immutable else None,
         "end": start + len(ref) if immutable else None,
         "match_start": match_start, "match_end": match_end, "match": fragment,
-        "finding": None if immutable else "non_immutable_ref",
+        "finding": None if immutable or (kind == "uses" and ref == "main" and roots[0].startswith(".github/")) else "non_immutable_ref",
     }
 
 

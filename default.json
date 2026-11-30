@@ -61,7 +61,7 @@
       "pinDigests": true
     },
     {
-      "description": "Shared CI pins are owned by the active-roster weekly desk pass in runner/. Other Renovate installations must not create competing shared pin branches.",
+      "description": "Shared CI callers can track main without Renovate updates. Remaining SHA pins are managed by the dedicated runner.",
       "matchPackageNames": ["SylphxAI/.github"],
       "groupName": "SylphxAI/.github shared actions",
       "automerge": false,

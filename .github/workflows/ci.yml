@@ -16,7 +16,7 @@ jobs:
   validate:
     runs-on: ${{ github.event.repository.visibility == 'public' && 'ubuntu-latest' || fromJSON('["self-hosted","linux","x64"]') }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       # owner#750 (zero metered GitHub spend): a public repository may use
       # GitHub's free standard hosted runners; larger and GPU hosted runners
       # are banned everywhere.

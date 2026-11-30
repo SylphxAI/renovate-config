@@ -154,7 +154,17 @@ def _test_uses_offsets_and_exact_source_match(quote, comment):
     assert re.search(regex, text)["currentDigest"] == OLD
 
 
-@cases("ref", ["main", "v1", "abcdef1", "${{ inputs.ref }}"])
+def _test_shared_main_is_not_a_pin_or_finding():
+    files = {PATH: workflow(ref="main")}
+    pin, = parse_pins(files)
+    assert pin["ref"] == "main"
+    assert pin["sha"] is None and pin["finding"] is None
+    report = plan(pins=[pin])
+    assert report["findings"] == []
+    assert not report["should_open"]
+
+
+@cases("ref", ["v1", "abcdef1", "${{ inputs.ref }}"])
 def _test_nonimmutable_uses_are_findings(ref):
     pin, = parse_pins({PATH: workflow(ref=ref)})
     assert pin["sha"] is None

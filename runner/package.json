@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "dependencies": {
     "node": "24.16.0",
-    "renovate": "44.222.0"
+    "renovate": "45.20.1"
   }
 }
